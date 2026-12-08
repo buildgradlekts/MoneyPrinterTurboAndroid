@@ -108,6 +108,19 @@ No incorporadas (justificado): WorkManager (no hay trabajos persistentes en Fase
 
 - **Fase 3** (no iniciada): generación de guion con LLM real + proveedores.
 
+## GitHub (cierre Fase 2 — tarea de subida)
+
+- Repositorio creado: **public** → `https://github.com/buildgradlekts/MoneyPrinterTurboAndroid`.
+- Rama principal: `main`.
+- Commits: `cc46e377108d246036ccdaf217a1b53eec1062b0` (`Initial commit - MoneyPrinterTurbo Android Phase 2`); `db7ef88` (`Fix Android Build workflow SDK setup step`).
+- Archivos subidos: 50 blobs (primer commit); árbol final con los 9 módulos + docs + gradle/wrapper + workflow.
+- Workflow: `.github/workflows/android-build.yml` (`Android Build`), estado **active**.
+- Run 1 (`Initial commit - MoneyPrinterTurbo Android Phase 2`, id `48187792520`): **failure** — falló en `Set up Android SDK` (`android-actions/setup-android@v3` → `sdkmanager tools` → exit 1).
+- Run 2 (`Fix Android Build workflow SDK setup step`, id `48188004482`): **in_progress**.
+- Error corregido: reemplazo del paso fallido por instalación explícita de SDK (`sdkmanager --install platforms;android-34 build-tools;34.0.0 platform-tools`).
+- APK: **NO generado** (build no completado; el workflow en curso deberá confirmarlo).
+- Estado final: **bloqueo resuelto a nivel de workflow; build de compilación pendiente de la ejecución en curso.**
+
 ## Entorno de compilación objetivo y pasos exactos (para compilar fuera de este dispositivo)
 
 Este entorno no puede ejecutar un JDK ni el Android SDK (ver "Validación de Fase 2"). El proyecto queda preparado para compilar en cualquier máquina con:
