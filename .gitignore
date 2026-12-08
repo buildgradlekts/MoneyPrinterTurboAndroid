@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+**/build/
+.cxx/
+.kotlin/
+out/
+
+# Android
+local.properties
+*.ap_
+.DS_Store
+
+# Kotlin
+*.class
+
+# IntelliJ
+*.iml
+.idea/
+
+# Environment
+.env
