@@ -9,8 +9,8 @@ package com.moneyprinterturbo.core
  */
 sealed class MptError(open val message: String) {
     data class Api(val code: Int, override val message: String) : MptError(message)
-    data class Storage(val message: String) : MptError(message)
-    data class Render(val message: String) : MptError(message)
-    data class Cancelled(val message: String) : MptError(message)
-    data class Unknown(val message: String, val cause: Throwable? = null) : MptError(message)
+    data class Storage(override val message: String) : MptError(message)
+    data class Render(override val message: String) : MptError(message)
+    data class Cancelled(override val message: String) : MptError(message)
+    data class Unknown(override val message: String, val cause: Throwable? = null) : MptError(message)
 }
