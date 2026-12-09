@@ -3,7 +3,7 @@ package com.moneyprinterturbo.app.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.viewModelScope
+import androidx.lifecycle.viewModelScope
 import com.moneyprinterturbo.storage.data.prefs.AppPreferences
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

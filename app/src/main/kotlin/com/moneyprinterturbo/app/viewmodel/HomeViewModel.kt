@@ -3,7 +3,7 @@ package com.moneyprinterturbo.app.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.viewModelScope
+import androidx.lifecycle.viewModelScope
 import com.moneyprinterturbo.storage.data.entity.ProjectEntity
 import com.moneyprinterturbo.storage.data.repository.ProjectRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +20,8 @@ class HomeViewModel(
     private val _projectsState = MutableStateFlow<List<ProjectEntity>>(emptyList())
     val projectsState: StateFlow<List<ProjectEntity>> = _projectsState.asStateFlow()
 
-    val isLoading: StateFlow<Boolean> = MutableStateFlow(true).asStateFlow()
+    private val _isLoading = MutableStateFlow(true)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     private val _errorState = MutableStateFlow<String?>(null)
     val errorState: StateFlow<String?> = _errorState.asStateFlow()
@@ -29,7 +30,7 @@ class HomeViewModel(
         viewModelScope.launch {
             repository.projects().collect { list ->
                 _projectsState.value = list
-                isLoading.value = false
+                _isLoading.value = false
             }
         }
     }
