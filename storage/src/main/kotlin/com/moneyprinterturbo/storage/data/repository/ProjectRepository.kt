@@ -24,7 +24,7 @@ class ProjectRepository(
                 configJson = null,
             )
             val id = database.projectDao().insert(entity)
-            return@withLock database.projectDao().getById(id).first()
+            return@withLock database.projectDao().getById(id).first() ?: entity
         }
 
     fun getProject(id: Long): Flow<ProjectEntity?> = database.projectDao().getById(id)
