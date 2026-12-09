@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.map
  */
 class AppPreferences(context: Context) {
     private val dataStore = PreferenceDataStoreFactory.create(
-        scope = context,
         produceFile = { context.preferencesDataStoreFile(DATASTORE_NAME) },
     )
 
