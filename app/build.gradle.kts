@@ -43,4 +43,5 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.compose.bom)
     implementation(libs.androidx.material3)
+    implementation("com.google.android.material:material:1.12.0")
 }
