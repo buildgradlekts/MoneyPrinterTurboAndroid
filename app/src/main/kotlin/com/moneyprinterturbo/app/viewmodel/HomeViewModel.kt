@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.moneyprinterturbo.app.MptApplication
 import com.moneyprinterturbo.storage.data.entity.ProjectEntity
 import com.moneyprinterturbo.storage.data.repository.ProjectRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +14,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    application: Application,
+    application: MptApplication,
 ) : AndroidViewModel(application) {
     private val repository = application.projectRepository
 
