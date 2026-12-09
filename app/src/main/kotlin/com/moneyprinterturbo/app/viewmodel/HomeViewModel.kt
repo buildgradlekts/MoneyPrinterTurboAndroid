@@ -2,8 +2,7 @@ package com.moneyprinterturbo.app.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.WhileSubscribed
-import androidx.lifecycle.viewmodel.ViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.viewModelScope
 import com.moneyprinterturbo.storage.data.entity.ProjectEntity
 import com.moneyprinterturbo.storage.data.repository.ProjectRepository
@@ -30,7 +29,7 @@ class HomeViewModel(
         viewModelScope.launch {
             repository.projects().collect { list ->
                 _projectsState.value = list
-                _isLoading.value = false
+                isLoading.value = false
             }
         }
     }
