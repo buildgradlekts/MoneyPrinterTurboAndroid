@@ -16,11 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moneyprinterturbo.app.viewmodel.HomeViewModel
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,6 +32,7 @@ fun ProjectInfoScreen(
     onDeleted: () -> Unit,
 ) {
     val viewModel: HomeViewModel = viewModel()
+    val scope = rememberCoroutineScope()
     var showDeleteConfirm by remember { mutableStateOf(false) }
 
     androidx.compose.material3.Scaffold(
@@ -55,7 +58,7 @@ fun ProjectInfoScreen(
                 style = MaterialTheme.typography.titleLarge,
             )
             Spacer(modifier = Modifier.padding(vertical = 16.dp))
-            androidx.compose.material3.Button(onClick = { showDeleteConfirm = true }) {
+            androidx.compose.material3.Button(onClick = { scope.launch { showDeleteConfirm = true } }) {
                 Text(text = "Eliminar proyecto")
             }
         }
@@ -67,9 +70,11 @@ fun ProjectInfoScreen(
             confirmButton = {
                 androidx.compose.material3.TextButton(
                     onClick = {
-                        if (viewModel.deleteProject(projectId)) {
-                            showDeleteConfirm = false
-                            onDeleted()
+                        scope.launch {
+                            if (viewModel.deleteProject(projectId)) {
+                                showDeleteConfirm = false
+                                onDeleted()
+                            }
                         }
                     },
                 ) {

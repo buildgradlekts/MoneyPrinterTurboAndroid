@@ -13,6 +13,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moneyprinterturbo.app.viewmodel.HomeViewModel
 import com.moneyprinterturbo.core.ProjectName
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -28,6 +30,7 @@ fun CreateProjectScreen(
     onCancel: () -> Unit,
 ) {
     val viewModel: HomeViewModel = viewModel()
+    val scope = rememberCoroutineScope()
     var rawName by rememberSaveable { mutableStateOf("") }
     val name = ProjectName.validate(rawName)
 
@@ -61,8 +64,10 @@ fun CreateProjectScreen(
                 onClick = {
                     val valid = name
                     if (valid != null) {
-                        if (viewModel.createProject(valid)) {
-                            onCreated()
+                        scope.launch {
+                            if (viewModel.createProject(valid)) {
+                                onCreated()
+                            }
                         }
                     }
                 },

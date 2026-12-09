@@ -36,13 +36,13 @@ class HomeViewModel(
         }
     }
 
-    fun createProject(name: String): Boolean =
+    suspend fun createProject(name: String): Boolean =
         runCatching { repository.createProject(name) }
             .onSuccess { _errorState.value = null }
             .onFailure { _errorState.value = "No se pudo crear el proyecto." }
             .isSuccess
 
-    fun deleteProject(id: Long): Boolean =
+    suspend fun deleteProject(id: Long): Boolean =
         runCatching { repository.deleteProject(id) }
             .onSuccess { _errorState.value = null }
             .onFailure { _errorState.value = "No se pudo eliminar el proyecto." }
