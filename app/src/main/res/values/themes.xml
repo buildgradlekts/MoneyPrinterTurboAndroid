@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MoneyPrinterTurbo" parent="@android:style/Theme.Light.NoActionBar" />
+    <style name="Theme.MoneyPrinterTurbo" parent="@android:style/Theme.Material3.DayNight.NoActionBar" />
 </resources>
